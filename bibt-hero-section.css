@@ -686,6 +686,7 @@ h3 {
     bottom: 54px;
     object-fit: cover;
     object-position: right center;
+    filter: none;
     transform-origin: right center;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
@@ -713,7 +714,7 @@ h3 {
 }
 
 .hero-media--widescreen.is-active .hero-img {
-    animation: heroWidescreenZoom 9s ease-out forwards;
+    animation: none;
 }
 
 .hero-media--portrait.is-active .hero-img {

@@ -331,19 +331,16 @@
     const searchResults = document.getElementById('searchResults');
 
     const searchData = [
-        { label: 'BBA — Bachelor of Business Administration', meta: 'Program', href: '#programs' },
-        { label: 'MBA — Master of Business Administration', meta: 'Program', href: '#programs' },
-        { label: 'Apparel Manufacturing & Technology', meta: 'Program', href: '#programs' },
-        { label: 'Digital Skills — short professional courses', meta: 'Program', href: '#programs' },
+        { label: 'Professional BBA — 4 Years · 120 Credits · ৳ 1,70,000/-', meta: 'Honours', href: 'program.html?slug=professional-bba' },
+        { label: 'BSc in Textile – AMT (Apparel Manufacture & Technology) — 148 Credits · ৳ 2,40,000/-', meta: 'Honours', href: 'program.html?slug=bsc-textile-amt' },
+        { label: 'BSc in CSE (Computer Science & Engineering) — 129 Credits · ৳ 2,26,000/-', meta: 'Honours', href: 'program.html?slug=bsc-cse' },
+        { label: 'BSc in Biochemistry & Molecular Biology — 4 Years · ৳ 2,92,000/-', meta: 'Honours', href: 'program.html?slug=bsc-biochemistry' },
+        { label: 'MBA (Professional) — 1 Year · 33 Credits · ৳ 47,000/-', meta: 'Postgraduate', href: 'program.html?slug=mba-professional' },
+        { label: 'MBA in Apparel Merchandising — 2 Years · 60 Credits · ৳ 1,10,000/-', meta: 'Postgraduate', href: 'program.html?slug=mba-apparel-merchandising' },
+        { label: 'Diploma in Library & Information Science — 1 Year · 42 Credits · ৳ 40,500/-', meta: 'Diploma', href: 'program.html?slug=diploma-library-science' },
         { label: 'Admissions — how to apply', meta: 'Admissions', href: '#admissions' },
-        { label: 'Key dates — Spring 2027 intake', meta: 'Admissions', href: '#admissions' },
-        { label: 'Fees, funding and entry requirements', meta: 'Admissions', href: '#admissions' },
-        { label: 'Campus & facilities', meta: 'Campus', href: '#campus' },
-        { label: 'Book a campus tour', meta: 'Campus', href: '#campus' },
-        { label: 'Why BIBT', meta: 'About', href: '#why' },
-        { label: 'Message from the faculty', meta: 'About', href: '#message' },
-        { label: 'News & announcements', meta: 'News', href: '#news' },
-        { label: 'Contact BIBT', meta: 'Contact', href: '#contact' }
+        { label: 'Campus & facilities (Chasara, Narayanganj)', meta: 'Campus', href: '#campus' },
+        { label: 'Contact BIBT — Phone, WhatsApp, Facebook & Map', meta: 'Contact', href: '#contact-hub' }
     ];
 
     const popularMarkup = searchResults ? searchResults.innerHTML : '';
@@ -510,6 +507,30 @@
                 : el.dataset.count;
         });
     }
+
+    /* ---------------------------------------------------------------
+       Program Category Filter Tabs
+    --------------------------------------------------------------- */
+    const filterButtons = Array.from(document.querySelectorAll('.program-filter-btn'));
+    const programCards = Array.from(document.querySelectorAll('#programCatalogGrid .program-card'));
+
+    filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const selected = btn.dataset.filter || 'all';
+
+            filterButtons.forEach(function (other) {
+                const active = other === btn;
+                other.classList.toggle('is-active', active);
+                other.setAttribute('aria-selected', String(active));
+            });
+
+            programCards.forEach(function (card) {
+                const matches = selected === 'all' || card.dataset.category === selected;
+                card.classList.toggle('is-hidden', !matches);
+                if (matches) card.classList.add('in');
+            });
+        });
+    });
 
     /* ---------------------------------------------------------------
        Close menu when viewport grows

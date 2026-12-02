@@ -552,7 +552,7 @@ h3 {
 }
 
 .dropdown--wide {
-    min-width: 340px;
+    min-width: 375px;
 }
 
 .dropdown--wide a {
@@ -687,8 +687,8 @@ h3 {
     object-fit: cover;
     object-position: right center;
     transform-origin: right center;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
 }
 
 /* Portrait photographs use the same seamless feathered blend, sized to portrait proportions to avoid heavy cropping */
@@ -755,7 +755,7 @@ h3 {
     margin: 0 auto;
     display: flex;
     align-items: center;
-    padding-bottom: 84px;
+    padding-bottom: 124px;
 }
 
 .hero-copy-stack {
@@ -2768,6 +2768,10 @@ h3 {
         object-position: 88% center;
     }
 
+    .hero-media[data-slide="0"] .hero-img {
+        object-position: 71% center;
+    }
+
     .hero-shade {
         background:
             linear-gradient(180deg, rgba(6, 21, 39, 0.72) 0%, rgba(6, 21, 39, 0.62) 48%, rgba(6, 21, 39, 0.9) 100%);
@@ -2963,6 +2967,300 @@ h3 {
 
     .search-overlay {
         padding-top: 8vh;
+    }
+}
+
+/* ==========================================================================
+   Program Catalog Enhancements (Filter Tabs, 3-Col Grid, Cost Row, Fee Note)
+   ========================================================================== */
+
+.program-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 34px;
+}
+
+.program-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.25s var(--ease), color 0.25s var(--ease),
+                border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.program-filter-btn span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 2px;
+    background: var(--paper);
+    font-size: 10px;
+    color: var(--muted);
+    transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.program-filter-btn:hover {
+    border-color: var(--navy-900);
+    color: var(--navy-900);
+}
+
+.program-filter-btn.is-active {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(10, 42, 82, 0.16);
+}
+
+.program-filter-btn.is-active span {
+    background: rgba(200, 162, 74, 0.25);
+    color: var(--gold-light);
+}
+
+.program-grid--catalog {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.program-card.is-hidden {
+    display: none;
+}
+
+.program-card {
+    position: relative;
+}
+
+.program-meta {
+    gap: 10px;
+    font-size: 10.5px;
+}
+
+.program-meta span + span {
+    padding-left: 10px;
+}
+
+.program-cost-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+}
+
+.program-cost-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.program-cost-val {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy-900);
+    letter-spacing: -0.01em;
+}
+
+.program-fee-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+    padding: 18px 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+}
+
+.program-fee-note svg {
+    width: 20px;
+    height: 20px;
+    color: var(--gold-deep);
+    flex-shrink: 0;
+}
+
+.program-fee-note strong {
+    color: var(--navy-900);
+}
+
+/* ==========================================================================
+   Contact & Connect Hub
+   ========================================================================== */
+
+.contact-hub {
+    padding: 108px 0;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 26px 28px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--navy-900);
+    transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out),
+                border-top-color 0.25s var(--ease);
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-top-color: var(--gold);
+}
+
+.contact-card--featured {
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(20, 84, 155, 0.35), transparent 60%),
+        var(--navy-950);
+    border-color: var(--navy-900);
+    border-top-color: var(--gold);
+    color: #fff;
+}
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--navy-900);
+    margin-bottom: 20px;
+}
+
+.contact-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.contact-card--featured .contact-icon {
+    background: rgba(200, 162, 74, 0.16);
+    border-color: rgba(200, 162, 74, 0.45);
+    color: var(--gold-light);
+}
+
+.contact-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+    margin-bottom: 8px;
+}
+
+.contact-card--featured .contact-kicker {
+    color: var(--gold-light);
+}
+
+.contact-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.contact-card--featured h3 {
+    color: #fff;
+}
+
+.contact-detail {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.contact-card--featured .contact-detail {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.contact-number-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    margin-bottom: 18px;
+}
+
+.contact-number-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy-900);
+    transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.contact-number-link:hover {
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    color: #fff;
+}
+
+.contact-card .text-link {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 11px;
+}
+
+@media (max-width: 1120px) {
+    .program-grid--catalog {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .program-grid--catalog,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-hub {
+        padding: 80px 0;
+    }
+
+    .program-fee-note {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 16px 18px;
     }
 }
 

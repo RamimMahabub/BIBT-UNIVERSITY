@@ -44,11 +44,11 @@
             affiliation: 'National University',
             schedule: 'Day & Evening',
             cardDesc: 'Management, finance, marketing and corporate strategy — grounded in live case studies and industry projects.',
-            heroImage: 'assets/study.jpg',
-            cardImage: 'assets/study.jpg',
+            heroImage: 'assets/programs/bba-students.jpg',
+            cardImage: 'assets/programs/bba-students.jpg',
             gallery: [
                 {
-                    src: 'assets/study.jpg',
+                    src: 'assets/programs/bba-students.jpg',
                     caption: 'Collaborative business case analysis and seminar study sessions'
                 },
                 {
@@ -146,7 +146,7 @@
             schedule: 'Day',
             cardDesc: 'Apparel engineering, fabric testing, dyeing chemistry and factory floor management — built for Bangladesh’s export powerhouse.',
             heroImage: 'assets/showreel/05-fabric-inspection-lab.jpg',
-            cardImage: 'assets/apparel.jpg',
+            cardImage: 'assets/programs/textile-amt-studio.jpg',
             gallery: [
                 {
                     src: 'assets/showreel/05-fabric-inspection-lab.jpg',
@@ -448,11 +448,11 @@
             affiliation: 'National University',
             schedule: 'Evening / Flexible',
             cardDesc: 'Accelerated executive strategy, financial decision-making and leadership in 2 focused semesters.',
-            heroImage: 'assets/lecture.jpg',
-            cardImage: 'assets/lecture.jpg',
+            heroImage: 'assets/programs/mba-seminar.jpg',
+            cardImage: 'assets/programs/mba-seminar.jpg',
             gallery: [
                 {
-                    src: 'assets/lecture.jpg',
+                    src: 'assets/programs/mba-seminar.jpg',
                     caption: 'Executive-style lecture theatre for postgraduate strategy discussions'
                 },
                 {

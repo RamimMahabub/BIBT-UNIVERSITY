@@ -1,0 +1,223 @@
+{
+  "general": {
+    "brandName": "BIBT",
+    "brandFull": "Bangladesh Institute of Business & Technology",
+    "brandMotto": "Business · Technology · Leadership",
+    "whatsapp": "01712-242441",
+    "whatsappIntl": "8801712242441",
+    "phone1": "01611-110166",
+    "phone2": "01611-047998",
+    "facebookUrl": "https://www.facebook.com/bibtbd",
+    "mapsUrl": "https://maps.app.goo.gl/MQNNgu46sVHxozzDA",
+    "addressLine1": "2/4 Allama Iqbal Road",
+    "addressLine2": "(Tolaram College Road)",
+    "addressLine3": "Chasara, Narayanganj 1400",
+    "officeDays": "Sunday – Thursday",
+    "officeHours": "8:00 – 20:00",
+    "facultyQuote": "“A university should do more than award degrees. It should teach people how to think, how to build, and how to lead with integrity.”",
+    "facultyAuthor": "Faculty of Business & Technology",
+    "facultyOrg": "Bangladesh Institute of Business & Technology",
+    "feeNotice": "National University registration and examination form fill-up fees are not included in the tuition figures above."
+  },
+  "stats": [
+    { "value": "7", "unit": "", "label": "Academic programs" },
+    { "value": "100", "unit": "%", "label": "National University affiliated" },
+    { "value": "Chasara", "unit": "", "label": "City campus in Narayanganj" },
+    { "value": "2027", "unit": "", "label": "Spring intake now open" }
+  ],
+  "heroChapters": [
+    {
+      "kicker": "Spring 2027 intake",
+      "titleTop": "Admissions",
+      "titleEm": "are open.",
+      "sub": "Applications are now open for Honours, MBA, and Postgraduate Diploma programs affiliated with National University.",
+      "cta1Text": "Apply for Spring 2027",
+      "cta1Href": "#admissions",
+      "cta2Text": "Explore programs",
+      "cta2Href": "#programs"
+    },
+    {
+      "kicker": "Narayanganj · Bangladesh",
+      "titleTop": "Industry is our",
+      "titleEm": "classroom.",
+      "sub": "Direct factory immersions and enterprise training partnerships connect your degree to Bangladesh’s leading export sector.",
+      "cta1Text": "Why BIBT",
+      "cta1Href": "#why",
+      "cta2Text": "Talk to admissions",
+      "cta2Href": "#contact"
+    },
+    {
+      "kicker": "A BIBT education",
+      "titleTop": "Built for what",
+      "titleEm": "comes next.",
+      "sub": "Interactive seminars, studio workshops and faculty mentors who prepare you for real decisions from day one.",
+      "cta1Text": "Explore programs",
+      "cta1Href": "#programs",
+      "cta2Text": "Why BIBT",
+      "cta2Href": "#why"
+    },
+    {
+      "kicker": "Applied science & labs",
+      "titleTop": "Mastery learned",
+      "titleEm": "by hand.",
+      "sub": "From fabric quality grading to dyeing chemistry and precision testing, theory is proven inside dedicated laboratories.",
+      "cta1Text": "Apparel Technology",
+      "cta1Href": "#programs",
+      "cta2Text": "Visit the campus",
+      "cta2Href": "#campus"
+    },
+    {
+      "kicker": "Community & distinction",
+      "titleTop": "Led with pride,",
+      "titleEm": "honoured in merit.",
+      "sub": "A vibrant student community rooted in national heritage, leadership and academic achievement that stays with you for life.",
+      "cta1Text": "Apply for Spring 2027",
+      "cta1Href": "#admissions",
+      "cta2Text": "Campus life",
+      "cta2Href": "#campus"
+    }
+  ],
+  "heroSlides": [
+    { "src": "assets/showreel/BIBT%20College%20at%20Sunset%20Reflections.webp", "alt": "BIBT College campus building at sunset", "chapter": 0, "layout": "widescreen", "posY": "50%" },
+    { "src": "assets/showreel/BIBT%20University%20College%20at%20Sunset.webp", "alt": "BIBT University College main campus façade at sunset", "chapter": 0, "layout": "widescreen", "posY": "50%" },
+    { "src": "assets/showreel/08-industrial-dyeing-plant.jpg", "alt": "BIBT students observing stainless-steel industrial dyeing vessels", "chapter": 1, "layout": "standard", "posY": "52%" },
+    { "src": "assets/showreel/09-knitting-engineering.jpg", "alt": "Instructor explaining overhead yarn creel machinery to students", "chapter": 1, "layout": "standard", "posY": "35%" },
+    { "src": "assets/showreel/10-production-line-walkthrough.jpg", "alt": "Students taking field notes on a live garment finishing floor", "chapter": 1, "layout": "portrait", "posY": "42%" },
+    { "src": "assets/showreel/11-enterprise-partnership-bwcci.jpg", "alt": "Signing ceremony for Enterprise-based Training with BWCCI", "chapter": 1, "layout": "standard", "posY": "32%" },
+    { "src": "assets/showreel/03-academic-seminar.jpg", "alt": "Students and faculty gathered in the BIBT seminar hall", "chapter": 2, "layout": "standard", "posY": "48%" },
+    { "src": "assets/showreel/04-classroom-session.jpg", "alt": "BIBT students in white lab coats seated attentively in a classroom session", "chapter": 2, "layout": "standard", "posY": "52%" },
+    { "src": "assets/showreel/05-fabric-inspection-lab.jpg", "alt": "Students inspecting fabric swatches under calibrated lighting", "chapter": 3, "layout": "standard", "posY": "45%" },
+    { "src": "assets/showreel/06-wet-processing-lab.jpg", "alt": "Students observing dye beaker formulations in the textile laboratory", "chapter": 3, "layout": "standard", "posY": "44%" },
+    { "src": "assets/showreel/07-testing-instrumentation.jpg", "alt": "Students operating precision laboratory testing equipment", "chapter": 3, "layout": "standard", "posY": "48%" },
+    { "src": "assets/showreel/12-victory-tribute-rally.jpg", "alt": "BIBT students marching with a floral map of Bangladesh", "chapter": 4, "layout": "portrait", "posY": "52%" },
+    { "src": "assets/showreel/13-excellence-award-ceremony.jpg", "alt": "Student receiving a crystal crest of excellence from BIBT faculty", "chapter": 4, "layout": "standard", "posY": "36%" }
+  ],
+  "programs": [
+    {
+      "slug": "professional-bba",
+      "category": "honours",
+      "name": "Professional BBA",
+      "sub": "Bachelor of Business Administration · School of Business",
+      "duration": "4 Years",
+      "semesters": "8 Semesters",
+      "credits": "120 Credits",
+      "tuition": "৳ 1,70,000"
+    },
+    {
+      "slug": "bsc-textile-amt",
+      "category": "honours",
+      "name": "BSc in Textile – AMT",
+      "sub": "Apparel Manufacture & Technology · School of Textile & Apparel",
+      "duration": "4 Years",
+      "semesters": "8 Semesters",
+      "credits": "148 Credits",
+      "tuition": "৳ 2,40,000"
+    },
+    {
+      "slug": "bsc-cse",
+      "category": "honours",
+      "name": "BSc in CSE",
+      "sub": "Computer Science & Engineering · School of Computer Science",
+      "duration": "4 Years",
+      "semesters": "8 Semesters",
+      "credits": "129 Credits",
+      "tuition": "৳ 2,26,000"
+    },
+    {
+      "slug": "bsc-biochemistry",
+      "category": "honours",
+      "name": "BSc in Biochemistry",
+      "sub": "Biochemistry & Molecular Biology · School of Life Sciences",
+      "duration": "4 Years",
+      "semesters": "8 Semesters",
+      "credits": "TBA",
+      "tuition": "৳ 2,92,000"
+    },
+    {
+      "slug": "mba-professional",
+      "category": "postgraduate",
+      "name": "MBA (Professional)",
+      "sub": "Master of Business Administration · School of Business",
+      "duration": "1 Year",
+      "semesters": "2 Semesters",
+      "credits": "33 Credits",
+      "tuition": "৳ 47,000"
+    },
+    {
+      "slug": "mba-apparel-merchandising",
+      "category": "postgraduate",
+      "name": "MBA in Apparel Merchandising",
+      "sub": "Global Sourcing & RMG Leadership · School of Business & Apparel",
+      "duration": "2 Years",
+      "semesters": "4 Semesters",
+      "credits": "60 Credits",
+      "tuition": "৳ 1,10,000"
+    },
+    {
+      "slug": "diploma-library-science",
+      "category": "diploma",
+      "name": "Diploma in Library & Information Science",
+      "sub": "Postgraduate Diploma (NU) · School of Information Studies",
+      "duration": "1 Year",
+      "semesters": "2 Semesters",
+      "credits": "42 Credits",
+      "tuition": "৳ 40,500"
+    }
+  ],
+  "admissions": {
+    "intakeEyebrow": "Spring 2027 intake",
+    "intakeHeading": "Now accepting applications",
+    "honoursList": "BBA · Textile (AMT) · CSE · Biochemistry",
+    "postgradList": "Professional MBA · Apparel Merchandising MBA",
+    "diplomaList": "Library & Information Science",
+    "affiliation": "National University"
+  },
+  "campusShots": [
+    { "src": "assets/campus-2.jpg", "caption": "Graduation day", "alt": "BIBT graduates celebrating together" },
+    { "src": "assets/library.jpg", "caption": "Library & reference collection", "alt": "Books on the shelves of the campus library" },
+    { "src": "assets/lecture.jpg", "caption": "Lecture theatres", "alt": "The BIBT lecture theatre" }
+  ],
+  "mediaGallery": [
+    "assets/media/bibt-01.jpg", "assets/media/bibt-02.jpg", "assets/media/bibt-03.jpg", "assets/media/bibt-04.jpg",
+    "assets/media/bibt-05.jpg", "assets/media/bibt-06.jpg", "assets/media/bibt-07.jpg", "assets/media/bibt-08.jpg",
+    "assets/media/bibt-09.jpg", "assets/media/bibt-10.jpg", "assets/media/bibt-11.jpg", "assets/media/bibt-12.jpg",
+    "assets/media/bibt-13.jpg", "assets/media/bibt-14.jpg", "assets/media/bibt-15.jpg", "assets/media/bibt-16.jpg",
+    "assets/media/bibt-17.jpg", "assets/media/bibt-18.jpg", "assets/media/bibt-19.jpg", "assets/media/bibt-20.jpg",
+    "assets/media/bibt-21.jpg", "assets/media/bibt-22.jpg", "assets/media/bibt-23.jpg", "assets/media/bibt-24.jpg",
+    "assets/media/bibt-25.jpg", "assets/media/bibt-26.jpg", "assets/media/bibt-27.jpg", "assets/media/bibt-28.jpg",
+    "assets/media/bibt-29.jpg", "assets/media/bibt-30.jpg", "assets/media/bibt-31.jpg", "assets/media/bibt-32.jpg",
+    "assets/media/bibt-33.jpg", "assets/media/bibt-34.jpg", "assets/media/bibt-35.jpg", "assets/media/bibt-36.jpg",
+    "assets/media/bibt-37.jpg", "assets/media/bibt-38.jpg", "assets/media/bibt-39.jpg", "assets/media/bibt-40.jpg",
+    "assets/media/bibt-41.jpg", "assets/media/bibt-42.jpg", "assets/media/bibt-43.jpg", "assets/media/bibt-44.jpg",
+    "assets/media/bibt-45.jpg", "assets/media/bibt-46.jpg"
+  ],
+  "news": [
+    {
+      "category": "Admissions",
+      "date": "12 Nov 2026",
+      "isoDate": "2026-11-12",
+      "title": "Spring 2027 applications are now open",
+      "summary": "Applications for all four programs are open. Early applicants are invited to book a campus tour.",
+      "image": "assets/campus-hero.jpg",
+      "href": "#admissions"
+    },
+    {
+      "category": "Academics",
+      "date": "28 Oct 2026",
+      "isoDate": "2026-10-28",
+      "title": "Digital skills workshop series returns this winter",
+      "summary": "Short courses in freelancing, digital marketing and workplace safety open for registration.",
+      "image": "assets/digital.jpg",
+      "href": "#news"
+    },
+    {
+      "category": "Campus",
+      "date": "15 Oct 2026",
+      "isoDate": "2026-10-15",
+      "title": "Industry seminar: the future of apparel merchandising",
+      "summary": "Practitioners from Narayanganj's garment sector joined students for a day of case work and conversation.",
+      "image": "assets/apparel.jpg",
+      "href": "#news"
+    }
+  ]
+}

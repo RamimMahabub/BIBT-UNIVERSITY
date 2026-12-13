@@ -43,12 +43,12 @@
             costShort: '৳ 1,70,000/-',
             affiliation: 'National University',
             schedule: 'Day & Evening',
-            cardDesc: 'Management, finance, marketing and corporate strategy — grounded in live case studies and industry projects.',
-            heroImage: 'assets/programs/bba-students.jpg',
-            cardImage: 'assets/programs/bba-students.jpg',
+            cardDesc: 'Core training in management, finance, marketing, and corporate strategy with applied casework and business projects.',
+            heroImage: 'assets/showreel/03-academic-seminar.jpg',
+            cardImage: 'assets/showreel/03-academic-seminar.jpg',
             gallery: [
                 {
-                    src: 'assets/programs/bba-students.jpg',
+                    src: 'assets/showreel/03-academic-seminar.jpg',
                     caption: 'Collaborative business case analysis and seminar study sessions'
                 },
                 {
@@ -146,7 +146,7 @@
             schedule: 'Day',
             cardDesc: 'Apparel engineering, fabric testing, dyeing chemistry and factory floor management — built for Bangladesh’s export powerhouse.',
             heroImage: 'assets/showreel/05-fabric-inspection-lab.jpg',
-            cardImage: 'assets/programs/textile-amt-studio.jpg',
+            cardImage: 'assets/showreel/05-fabric-inspection-lab.jpg',
             gallery: [
                 {
                     src: 'assets/showreel/05-fabric-inspection-lab.jpg',
@@ -245,16 +245,16 @@
             costShort: '৳ 2,26,000/-',
             affiliation: 'National University',
             schedule: 'Day',
-            cardDesc: 'Software engineering, algorithms, data structures, AI and computer networks — built through hands-on coding labs.',
-            heroImage: 'assets/programs/cse-lab.jpg',
-            cardImage: 'assets/programs/cse-lab.jpg',
+            cardDesc: 'Software engineering, algorithms, data structures, databases, and computer networks taught alongside practical lab work.',
+            heroImage: 'assets/digital.jpg',
+            cardImage: 'assets/digital.jpg',
             gallery: [
                 {
-                    src: 'assets/programs/cse-lab.jpg',
+                    src: 'assets/digital.jpg',
                     caption: 'Modern software engineering laboratory and collaborative coding studio'
                 },
                 {
-                    src: 'assets/programs/cse-hardware.jpg',
+                    src: 'assets/showreel/07-testing-instrumentation.jpg',
                     caption: 'Microcontroller, embedded systems, and computer networking hardware lab'
                 },
                 {
@@ -347,16 +347,16 @@
             costShort: '৳ 2,92,000/-',
             affiliation: 'National University',
             schedule: 'Day',
-            cardDesc: 'Cellular biochemistry, molecular genetics, immunology and clinical diagnostics — powered by hands-on wet-lab science.',
-            heroImage: 'assets/programs/biochem-lab.jpg',
-            cardImage: 'assets/programs/biochem-lab.jpg',
+            cardDesc: 'Cellular biochemistry, molecular genetics, immunology, and clinical diagnostics with regular laboratory practicals.',
+            heroImage: 'assets/showreel/06-wet-processing-lab.jpg',
+            cardImage: 'assets/showreel/06-wet-processing-lab.jpg',
             gallery: [
                 {
-                    src: 'assets/programs/biochem-lab.jpg',
+                    src: 'assets/showreel/06-wet-processing-lab.jpg',
                     caption: 'Dedicated biochemistry and molecular biology wet-laboratory training'
                 },
                 {
-                    src: 'assets/programs/biochem-research.jpg',
+                    src: 'assets/showreel/04-classroom-session.jpg',
                     caption: 'Precision analytical instrumentation, spectrophotometry, and sample analysis'
                 },
                 {
@@ -447,12 +447,12 @@
             costShort: '৳ 47,000/-',
             affiliation: 'National University',
             schedule: 'Evening / Flexible',
-            cardDesc: 'Accelerated executive strategy, financial decision-making and leadership in 2 focused semesters.',
-            heroImage: 'assets/programs/mba-seminar.jpg',
-            cardImage: 'assets/programs/mba-seminar.jpg',
+            cardDesc: 'One-year graduate program in corporate strategy, financial management, and leadership over two semesters.',
+            heroImage: 'assets/lecture.jpg',
+            cardImage: 'assets/lecture.jpg',
             gallery: [
                 {
-                    src: 'assets/programs/mba-seminar.jpg',
+                    src: 'assets/lecture.jpg',
                     caption: 'Executive-style lecture theatre for postgraduate strategy discussions'
                 },
                 {
@@ -627,12 +627,12 @@
             costShort: '৳ 40,500/-',
             affiliation: 'National University',
             schedule: 'Flexible / Weekend',
-            cardDesc: 'Cataloguing, classification, digital archiving and modern library management in 2 focused semesters.',
-            heroImage: 'assets/programs/library-science.jpg',
+            cardDesc: 'Cataloguing, classification, digital archiving, and library administration completed over two semesters.',
+            heroImage: 'assets/library.jpg',
             cardImage: 'assets/library.jpg',
             gallery: [
                 {
-                    src: 'assets/programs/library-science.jpg',
+                    src: 'assets/library.jpg',
                     caption: 'Modern cataloging, reference services, and digital library information systems'
                 },
                 {

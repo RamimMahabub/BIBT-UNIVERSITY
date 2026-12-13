@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>BIBT Admin Panel — Website Manager</title>
+    <link rel="stylesheet" href="admin.css?v=20261213">
+</head>
+<body>
+
+    <!-- ================= LOGIN SCREEN ================= -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-brand">
+                <img src="assets/logos/bibt-logo.png" alt="BIBT crest" width="48" height="48">
+                <div>
+                    <h1>BIBT Admin Panel</h1>
+                    <p>Website Content &amp; Media Manager</p>
+                </div>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <label class="field">
+                    <span>Username</span>
+                    <input type="text" id="loginUser" value="admin" autocomplete="username" required>
+                </label>
+                <label class="field">
+                    <span>Password</span>
+                    <input type="password" id="loginPass" autocomplete="current-password" placeholder="Enter password" required>
+                </label>
+                <p class="login-error" id="loginError" hidden></p>
+                <button type="submit" class="btn-primary btn-full" id="loginSubmit">Sign In</button>
+            </form>
+
+            <p class="login-hint" id="defaultHint" hidden>
+                Default credentials: <code>admin</code> / <code>bibt2027</code> — please change your password under <strong>Settings &amp; Security</strong> after signing in.
+            </p>
+            <a href="index.html" class="login-back">← Back to BIBT website</a>
+        </div>
+    </div>
+
+    <!-- ================= ADMIN APP ================= -->
+    <div class="admin-app" id="adminApp" hidden>
+        <aside class="sidebar" id="adminSidebar">
+            <div class="sidebar-brand">
+                <img src="assets/logos/bibt-logo.png" alt="BIBT" width="36" height="36">
+                <div>
+                    <strong>BIBT Admin</strong>
+                    <small>Content Manager</small>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Admin sections">
+                <button type="button" class="nav-btn is-active" data-tab="general">General &amp; Contact</button>
+                <button type="button" class="nav-btn" data-tab="hero">Hero Slides &amp; Story</button>
+                <button type="button" class="nav-btn" data-tab="programs">Academic Programs</button>
+                <button type="button" class="nav-btn" data-tab="media">Campus Media</button>
+                <button type="button" class="nav-btn" data-tab="news">News &amp; Notices</button>
+                <button type="button" class="nav-btn" data-tab="admissions">Admissions &amp; Campus</button>
+                <button type="button" class="nav-btn" data-tab="settings">Settings &amp; Security</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="signed-in-as" id="signedInUser">Signed in as admin</span>
+                <button type="button" class="btn-ghost-dark" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <div class="main-wrap">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+                    <div>
+                        <h2 id="panelTitle">General &amp; Contact</h2>
+                        <span class="save-state" id="saveState">All changes saved</span>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <a href="/" target="_blank" rel="noopener" class="btn-secondary">View Live Site ↗</a>
+                    <button type="button" class="btn-primary" id="saveAllBtn">Save &amp; Publish</button>
+                </div>
+            </header>
+
+            <main class="content-area" id="contentArea">
+                <!-- Dynamic tab panels rendered by admin.js -->
+            </main>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="admin.js?v=20261213"></script>
+</body>
+</html>

@@ -113,13 +113,8 @@
        Hero Showreel — Full-Bleed 5-Chapter University Story
     --------------------------------------------------------------- */
     const heroSection = document.getElementById('home');
-    const slides = Array.from(document.querySelectorAll('.hero-media'));
-    const chapterCopies = Array.from(document.querySelectorAll('.hero-chapter-copy'));
-    const railChapters = Array.from(document.querySelectorAll('.rail-chapter'));
-    const railLabels = Array.from(document.querySelectorAll('.rail-label'));
-    const railSegs = Array.from(document.querySelectorAll('.rail-seg'));
-    const frameNumEl = document.getElementById('heroFrameNum');
-    const frameCaptionEl = document.getElementById('heroFrameCaption');
+    let slides = Array.from(document.querySelectorAll('.hero-media'));
+    let chapterCopies = Array.from(document.querySelectorAll('.hero-chapter-copy'));
 
     const prevBtn = document.getElementById('heroPrev');
     const pauseBtn = document.getElementById('heroPause');
@@ -138,15 +133,6 @@
         target.querySelectorAll('img').forEach(function (img) {
             if (img.loading === 'lazy') img.loading = 'eager';
         });
-    }
-
-    function updateSegmentProgress(ratio) {
-        const activeSeg = railSegs[current];
-        if (!activeSeg) return;
-        const fill = activeSeg.querySelector('i');
-        if (!fill) return;
-        const val = manuallyPaused && ratio === 0 ? 1 : Math.max(0, Math.min(1, ratio));
-        fill.style.transform = 'scaleX(' + val.toFixed(4) + ')';
     }
 
     function goTo(index, resetTimer) {
@@ -179,43 +165,11 @@
             });
         }
 
-        railChapters.forEach(function (ch, idx) {
-            ch.classList.toggle('is-active', idx === activeChapter);
-        });
-
-        railSegs.forEach(function (seg, i) {
-            const segChapter = Number(slides[i] ? slides[i].dataset.chapter : -1);
-            const active = i === current;
-            const passedInChapter = segChapter === activeChapter && i < current;
-
-            seg.classList.toggle('is-active', active);
-            seg.classList.toggle('is-passed', passedInChapter);
-
-            const fill = seg.querySelector('i');
-            if (fill && !active) {
-                fill.style.transform = passedInChapter ? 'scaleX(1)' : 'scaleX(0)';
-            }
-
-            if (active) {
-                seg.setAttribute('aria-current', 'true');
-            } else {
-                seg.removeAttribute('aria-current');
-            }
-        });
-
-        if (frameNumEl) {
-            frameNumEl.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-        }
-        if (frameCaptionEl) {
-            frameCaptionEl.textContent = activeSlide.dataset.caption || '';
-        }
-
         preloadSlide(current + 1);
 
         if (resetTimer !== false) {
             elapsed = 0;
             lastTick = performance.now();
-            updateSegmentProgress(0);
         }
     }
 
@@ -229,26 +183,11 @@
             if (elapsed >= SLIDE_MS) {
                 elapsed = 0;
                 goTo(current + 1, false);
-                updateSegmentProgress(0);
-            } else {
-                updateSegmentProgress(elapsed / SLIDE_MS);
             }
         }
 
         window.requestAnimationFrame(tick);
     }
-
-    railSegs.forEach(function (seg) {
-        seg.addEventListener('click', function () {
-            goTo(Number(seg.dataset.goto), true);
-        });
-    });
-
-    railLabels.forEach(function (label) {
-        label.addEventListener('click', function () {
-            goTo(Number(label.dataset.chapterStart || 0), true);
-        });
-    });
 
     if (prevBtn) {
         prevBtn.addEventListener('click', function () {
@@ -275,9 +214,6 @@
             pauseBtn.classList.toggle('is-paused', manuallyPaused);
             pauseBtn.setAttribute('aria-pressed', String(manuallyPaused));
             pauseBtn.setAttribute('aria-label', manuallyPaused ? 'Play slideshow' : 'Pause slideshow');
-            if (manuallyPaused && elapsed === 0) {
-                updateSegmentProgress(0);
-            }
         });
     }
 
@@ -320,6 +256,14 @@
     if (!prefersReduced && slides.length > 1) {
         window.requestAnimationFrame(tick);
     }
+
+    window.BIBT_REFRESH_HERO = function () {
+        slides = Array.from(document.querySelectorAll('.hero-media'));
+        chapterCopies = Array.from(document.querySelectorAll('.hero-chapter-copy'));
+        current = 0;
+        activeChapter = -1;
+        if (slides.length) goTo(0, true);
+    };
 
     /* ---------------------------------------------------------------
        Search
@@ -512,7 +456,7 @@
        Program Category Filter Tabs
     --------------------------------------------------------------- */
     const filterButtons = Array.from(document.querySelectorAll('.program-filter-btn'));
-    const programCards = Array.from(document.querySelectorAll('#programCatalogGrid .program-card'));
+    const programGroups = Array.from(document.querySelectorAll('#programCatalogGrid .program-group'));
 
     filterButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -524,10 +468,11 @@
                 other.setAttribute('aria-selected', String(active));
             });
 
-            programCards.forEach(function (card) {
-                const matches = selected === 'all' || card.dataset.category === selected;
-                card.classList.toggle('is-hidden', !matches);
-                if (matches) card.classList.add('in');
+            const programGroups = Array.from(document.querySelectorAll('#programCatalogGrid .program-group'));
+            programGroups.forEach(function (group) {
+                const matches = selected === 'all' || group.dataset.category === selected;
+                group.classList.toggle('is-hidden', !matches);
+                if (matches) group.classList.add('in');
             });
         });
     });
@@ -538,4 +483,143 @@
     window.addEventListener('resize', function () {
         if (!mobileQuery.matches) closeMenu();
     });
+    /* ---------------------------------------------------------------
+       Campus Media Gallery & Lightbox (46 real BIBT photographs)
+    --------------------------------------------------------------- */
+    const mediaGrid = document.getElementById('mediaGrid');
+    const mediaToggleBtn = document.getElementById('mediaToggleBtn');
+    const lightbox = document.getElementById('mediaLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    if (mediaGrid) {
+        const INITIAL_VISIBLE = 12;
+        let mediaFiles = [];
+        let lightboxIndex = 0;
+
+        for (let i = 1; i <= 46; i++) {
+            mediaFiles.push('assets/media/bibt-' + String(i).padStart(2, '0') + '.jpg');
+        }
+
+        function renderMediaGallery(files) {
+            mediaFiles = Array.isArray(files) && files.length ? files.slice() : mediaFiles;
+            const total = mediaFiles.length;
+            const expanded = mediaGrid.dataset.expanded === 'true';
+
+            mediaGrid.innerHTML = '';
+            const frag = document.createDocumentFragment();
+            mediaFiles.forEach(function (src, index) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'media-tile' + (!expanded && index >= INITIAL_VISIBLE ? ' is-collapsed' : '');
+                btn.setAttribute('aria-label', 'Open BIBT campus photo ' + (index + 1) + ' of ' + total);
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'BIBT campus photo ' + (index + 1);
+                img.loading = 'lazy';
+                img.decoding = 'async';
+
+                btn.appendChild(img);
+                btn.addEventListener('click', function () {
+                    openLightbox(index);
+                });
+                frag.appendChild(btn);
+            });
+            mediaGrid.appendChild(frag);
+
+            const countEl = document.getElementById('mediaCount');
+            if (countEl) {
+                countEl.textContent = total + ' photos';
+            }
+            if (mediaToggleBtn) {
+                mediaToggleBtn.style.display = total <= INITIAL_VISIBLE ? 'none' : '';
+                const isBn = window.BIBT_LANG === 'bn';
+                mediaToggleBtn.textContent = isBn
+                    ? (expanded ? 'কম ছবি দেখুন' : 'সব ' + total + 'টি ছবি দেখুন')
+                    : (expanded ? 'Show fewer photos' : 'Show all ' + total + ' photos');
+            }
+        }
+
+        window.BIBT_RENDER_MEDIA = renderMediaGallery;
+        renderMediaGallery(mediaFiles);
+
+        if (mediaToggleBtn) {
+            mediaToggleBtn.addEventListener('click', function () {
+                const expanded = mediaGrid.dataset.expanded === 'true';
+                const nextState = !expanded;
+                mediaGrid.dataset.expanded = String(nextState);
+                mediaToggleBtn.setAttribute('aria-expanded', String(nextState));
+                const isBn = window.BIBT_LANG === 'bn';
+                mediaToggleBtn.textContent = isBn
+                    ? (nextState ? 'কম ছবি দেখুন' : 'সব ' + mediaFiles.length + 'টি ছবি দেখুন')
+                    : (nextState ? 'Show fewer photos' : 'Show all ' + mediaFiles.length + ' photos');
+
+                const tiles = mediaGrid.querySelectorAll('.media-tile');
+                tiles.forEach(function (tile, idx) {
+                    if (idx >= INITIAL_VISIBLE) {
+                        tile.classList.toggle('is-collapsed', !nextState);
+                    }
+                });
+            });
+        }
+
+        function showLightboxImage(idx) {
+            lightboxIndex = (idx + mediaFiles.length) % mediaFiles.length;
+            if (lightboxImg) {
+                lightboxImg.src = mediaFiles[lightboxIndex];
+                lightboxImg.alt = 'BIBT campus photo ' + (lightboxIndex + 1) + ' of ' + mediaFiles.length;
+            }
+            if (lightboxCounter) {
+                lightboxCounter.textContent = (lightboxIndex + 1) + ' / ' + mediaFiles.length;
+            }
+        }
+
+        function openLightbox(idx) {
+            if (!lightbox) return;
+            showLightboxImage(idx);
+            lightbox.hidden = false;
+            document.body.classList.add('is-locked');
+            if (lightboxClose) lightboxClose.focus();
+        }
+
+        function closeLightbox() {
+            if (!lightbox || lightbox.hidden) return;
+            lightbox.hidden = true;
+            document.body.classList.remove('is-locked');
+        }
+
+        if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+        if (lightboxPrev) {
+            lightboxPrev.addEventListener('click', function () {
+                showLightboxImage(lightboxIndex - 1);
+            });
+        }
+        if (lightboxNext) {
+            lightboxNext.addEventListener('click', function () {
+                showLightboxImage(lightboxIndex + 1);
+            });
+        }
+
+        if (lightbox) {
+            lightbox.addEventListener('click', function (e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!lightbox || lightbox.hidden) return;
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                showLightboxImage(lightboxIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                showLightboxImage(lightboxIndex + 1);
+            }
+        });
+    }
+
 })();

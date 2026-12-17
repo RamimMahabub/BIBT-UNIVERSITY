@@ -15,6 +15,10 @@
 
 * { box-sizing: border-box; }
 
+[hidden] {
+    display: none !important;
+}
+
 body {
     margin: 0;
     font-family: var(--sans);
@@ -240,10 +244,132 @@ button, input, select, textarea {
     cursor: pointer;
 }
 
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 416px;
+    gap: 24px;
+    align-items: start;
+    padding: 24px 28px;
+}
+
+.workspace-grid.is-preview-hidden {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.workspace-grid.is-preview-hidden .preview-pane {
+    display: none;
+}
+
 .content-area {
-    padding: 28px;
-    max-width: 1120px;
+    padding: 0;
+    max-width: 100%;
     width: 100%;
+    min-width: 0;
+}
+
+/* ---------- Live Mini Preview Pane ---------- */
+.preview-pane {
+    position: sticky;
+    top: 84px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: 0 4px 18px rgba(10, 42, 82, 0.06);
+}
+
+.preview-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.preview-title {
+    display: block;
+    font-size: 13.5px;
+    color: var(--navy-900);
+}
+
+.preview-section-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.btn-xs {
+    padding: 5px 10px;
+    font-size: 11.5px;
+}
+
+.preview-device {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.preview-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    background: #eef2f7;
+    border-bottom: 1px solid #d7dfe9;
+}
+
+.preview-browser-bar .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.preview-url {
+    margin-left: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preview-viewport {
+    position: relative;
+    width: 100%;
+    height: 540px;
+    overflow: hidden;
+    background: #0a2a52;
+}
+
+.preview-viewport iframe {
+    width: 1280px;
+    height: 1800px;
+    border: 0;
+    transform-origin: top left;
+    transform: scale(0.302);
+    background: #fff;
+}
+
+.preview-note {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.upload-spec {
+    display: block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.upload-spec strong {
+    color: var(--navy-900);
+    font-weight: 600;
 }
 
 /* ---------- Cards & Forms ---------- */
@@ -528,6 +654,19 @@ button, input, select, textarea {
 .toast.is-error { background: var(--danger); }
 .toast.is-success { background: var(--success); }
 
+@media (max-width: 1240px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+    .preview-pane {
+        position: static;
+        order: -1;
+    }
+    .preview-viewport {
+        height: 360px;
+    }
+}
+
 @media (max-width: 960px) {
     .admin-app { grid-template-columns: 1fr; }
     .sidebar {
@@ -549,6 +688,6 @@ button, input, select, textarea {
 
 @media (max-width: 600px) {
     .topbar { padding: 12px 16px; }
-    .content-area { padding: 16px; }
+    .workspace-grid { padding: 16px; }
     .admin-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

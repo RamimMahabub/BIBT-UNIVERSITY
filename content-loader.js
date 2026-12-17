@@ -279,6 +279,22 @@
         }
     }
 
+    /* Listen for real-time live preview updates from admin.html iframe */
+    window.addEventListener('message', function (e) {
+        if (e.origin !== window.location.origin) return;
+        const msg = e.data;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'bibt-preview-update' && msg.data) {
+            applySiteContent(msg.data);
+        }
+        if (msg.type === 'bibt-preview-scroll' && msg.selector) {
+            const target = document.querySelector(msg.selector);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+    });
+
     if (window.location.protocol === 'file:') return;
 
     fetch('data/site-content.json?t=' + Date.now(), { cache: 'no-store' })

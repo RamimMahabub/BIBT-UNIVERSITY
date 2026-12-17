@@ -26,6 +26,9 @@ const MIME_TYPES = {
     '.jpeg': 'image/jpeg',
     '.webp': 'image/webp',
     '.ico': 'image/x-icon',
+    '.webmanifest': 'application/manifest+json; charset=utf-8',
+    '.xml': 'application/xml; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
     '.woff': 'font/woff',
     '.woff2': 'font/woff2'
 };
@@ -196,11 +199,6 @@ const server = http.createServer(async (req, res) => {
     const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
     const urlPath = decodeURIComponent(parsedUrl.pathname);
 
-    if (urlPath === '/favicon.ico') {
-        res.writeHead(204);
-        return res.end();
-    }
-
     if (urlPath === '/api.php') {
         try {
             return await handleApi(req, res, parsedUrl);
@@ -224,6 +222,8 @@ const server = http.createServer(async (req, res) => {
 
     if (urlPath === '/') {
         filePath = path.join(rootPath, 'bibt-hero-section.html');
+    } else if (urlPath === '/admin' || urlPath === '/admin/') {
+        filePath = path.join(rootPath, 'admin.html');
     }
 
     try {

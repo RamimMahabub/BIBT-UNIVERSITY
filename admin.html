@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>BIBT Admin Panel — Website Manager</title>
-    <link rel="stylesheet" href="admin.css?v=20261213">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="admin.css?v=20261215d">
+    <style>[hidden]{display:none!important;}</style>
 </head>
 <body>
 
@@ -41,7 +45,7 @@
     </div>
 
     <!-- ================= ADMIN APP ================= -->
-    <div class="admin-app" id="adminApp" hidden>
+    <div class="admin-app" id="adminApp" hidden style="display:none;">
         <aside class="sidebar" id="adminSidebar">
             <div class="sidebar-brand">
                 <img src="assets/logos/bibt-logo.png" alt="BIBT" width="36" height="36">
@@ -77,19 +81,42 @@
                     </div>
                 </div>
                 <div class="topbar-actions">
+                    <button type="button" class="btn-secondary" id="togglePreviewBtn" aria-pressed="true">Hide Preview</button>
                     <a href="/" target="_blank" rel="noopener" class="btn-secondary">View Live Site ↗</a>
                     <button type="button" class="btn-primary" id="saveAllBtn">Save &amp; Publish</button>
                 </div>
             </header>
 
-            <main class="content-area" id="contentArea">
-                <!-- Dynamic tab panels rendered by admin.js -->
-            </main>
+            <div class="workspace-grid" id="workspaceGrid">
+                <main class="content-area" id="contentArea">
+                    <!-- Dynamic tab panels rendered by admin.js -->
+                </main>
+
+                <aside class="preview-pane" id="previewPane" aria-label="Live page mini preview">
+                    <div class="preview-head">
+                        <div>
+                            <strong class="preview-title">Live Page Preview</strong>
+                            <span class="preview-section-badge" id="previewSectionLabel">Section: Top &amp; Contact</span>
+                        </div>
+                        <button type="button" class="btn-secondary btn-xs" id="previewJumpBtn" title="Scroll preview to active section">Focus Section</button>
+                    </div>
+                    <div class="preview-device">
+                        <div class="preview-browser-bar">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="preview-url" id="previewUrlText">bibt.edu.bd/</span>
+                        </div>
+                        <div class="preview-viewport" id="previewViewport">
+                            <iframe id="livePreviewFrame" src="./" title="Live BIBT homepage preview"></iframe>
+                        </div>
+                    </div>
+                    <p class="preview-note">Edits update this mini preview in real time. Click <strong>Save &amp; Publish</strong> to make them live for visitors.</p>
+                </aside>
+            </div>
         </div>
     </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="admin.js?v=20261213"></script>
+    <script src="admin.js?v=20261215d"></script>
 </body>
 </html>

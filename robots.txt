@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api.php
+Disallow: /data/
+
+Sitemap: https://bibt.edu.bd/sitemap.xml

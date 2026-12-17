@@ -25,6 +25,13 @@
     const saveAllBtn = document.getElementById('saveAllBtn');
     const contentArea = document.getElementById('contentArea');
     const toastEl = document.getElementById('toast');
+    const workspaceGrid = document.getElementById('workspaceGrid');
+    const togglePreviewBtn = document.getElementById('togglePreviewBtn');
+    const previewJumpBtn = document.getElementById('previewJumpBtn');
+    const previewSectionLabel = document.getElementById('previewSectionLabel');
+    const previewViewport = document.getElementById('previewViewport');
+    const livePreviewFrame = document.getElementById('livePreviewFrame');
+    const previewUrlText = document.getElementById('previewUrlText');
 
     const TAB_TITLES = {
         general: 'General & Contact',
@@ -35,6 +42,42 @@
         admissions: 'Admissions & Campus',
         settings: 'Settings & Security'
     };
+
+    const TAB_PREVIEW_MAP = {
+        general: { selector: '#home', label: 'Header, Stats & Contact' },
+        hero: { selector: '#home', label: 'Hero Banner & Story' },
+        programs: { selector: '#programs', label: 'Academic Programs' },
+        media: { selector: '#media', label: 'Campus Media Gallery' },
+        news: { selector: '#news', label: 'News & Announcements' },
+        admissions: { selector: '#admissions', label: 'Admissions & Campus Life' },
+        settings: { selector: '#home', label: 'Homepage Overview' }
+    };
+
+    function resizePreviewIframe() {
+        if (!previewViewport || !livePreviewFrame) return;
+        const w = previewViewport.clientWidth;
+        if (!w) return;
+        const scale = w / 1280;
+        livePreviewFrame.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        livePreviewFrame.style.height = Math.round(previewViewport.clientHeight / scale) + 'px';
+    }
+
+    function pushPreviewUpdate(scrollToTab) {
+        if (!livePreviewFrame || !livePreviewFrame.contentWindow || !siteData) return;
+        try {
+            livePreviewFrame.contentWindow.postMessage({
+                type: 'bibt-preview-update',
+                data: siteData
+            }, window.location.origin);
+            if (scrollToTab) {
+                const info = TAB_PREVIEW_MAP[activeTab] || TAB_PREVIEW_MAP.general;
+                livePreviewFrame.contentWindow.postMessage({
+                    type: 'bibt-preview-scroll',
+                    selector: info.selector
+                }, window.location.origin);
+            }
+        } catch (e) { /* ignore cross-origin or loading iframe */ }
+    }
 
     function showToast(msg, type) {
         toastEl.textContent = msg;
@@ -49,6 +92,7 @@
         isDirty = true;
         saveState.textContent = 'Unsaved changes';
         saveState.classList.add('is-dirty');
+        pushPreviewUpdate(false);
     }
 
     function markClean(msg) {
@@ -202,6 +246,7 @@
                         '<div class="upload-inline">' +
                             '<label class="btn-secondary">Replace Photo<input type="file" accept="image/*" data-upload-slide="' + i + '" hidden></label>' +
                         '</div>' +
+                        '<span class="upload-spec"><strong>Ideal:</strong> 1920×1080 px (16:9) · JPG/WebP · &lt;500 KB (Portrait: 1080×1350)</span>' +
                     '</div>' +
                     '<div class="form-grid">' +
                         '<label class="field"><span>Linked Story Chapter</span><select data-sl="' + i + '" data-k="chapter">' + chapterOpts + '</select></label>' +
@@ -221,6 +266,7 @@
             '<div class="panel-card">' +
                 '<div class="panel-card-head">' +
                     '<div><h3>Hero Background Photos (' + siteData.heroSlides.length + ')</h3><p>Reorder, replace, or upload new full-screen hero photographs.</p></div>' +
+                    '<div><h3>Hero Background Photos (' + siteData.heroSlides.length + ')</h3><p>Reorder, replace, or upload new full-screen hero photographs. <strong>Ideal size: 1920 × 1080 px (16:9)</strong>, JPG/WebP under 500 KB (max 8 MB).</p></div>' +
                     '<label class="btn-primary">+ Upload New Slide<input type="file" accept="image/*" id="addHeroSlideFile" hidden></label>' +
                 '</div>' +
                 slidesHtml +
@@ -390,6 +436,7 @@
                 '</div>' +
                 '<div class="upload-dropzone">' +
                     '<p>Select one or multiple JPG, PNG, or WebP photos (up to 8 MB each) to add to the Campus Media gallery.</p>' +
+                    '<p>Select one or multiple photos to add to the Campus Media gallery.<br><strong>Ideal size: 1200 × 900 px (4:3 landscape)</strong> · JPG or WebP · under 400 KB each (max 8 MB).</p>' +
                     '<label class="btn-primary">+ Upload Photos<input type="file" accept="image/*" multiple id="mediaUploadInput" hidden></label>' +
                 '</div>' +
                 '<div class="admin-media-grid">' + tilesHtml + '</div>' +
@@ -438,6 +485,7 @@
                         '<div class="upload-inline">' +
                             '<label class="btn-secondary">Upload Photo<input type="file" accept="image/*" data-upload-news="' + i + '" hidden></label>' +
                         '</div>' +
+                        '<span class="upload-spec"><strong>Ideal:</strong> 1200×800 px (3:2) · JPG/WebP · &lt;300 KB</span>' +
                     '</div>' +
                     '<div class="form-grid">' +
                         '<label class="field"><span>Category</span><input type="text" data-news="' + i + '" data-k="category" value="' + esc(n.category) + '"></label>' +
@@ -517,6 +565,7 @@
                         '<div class="upload-inline">' +
                             '<label class="btn-secondary">Replace Photo<input type="file" accept="image/*" data-upload-shot="' + i + '" hidden></label>' +
                         '</div>' +
+                        '<span class="upload-spec"><strong>Ideal:</strong> ' + (i === 0 ? '1200×1500 px (4:5 tall)' : '1200×900 px (4:3)') + ' · JPG/WebP · &lt;400 KB</span>' +
                     '</div>' +
                     '<div class="form-grid">' +
                         '<label class="field field--full"><span>Caption</span><input type="text" data-shot="' + i + '" data-k="caption" value="' + esc(s.caption) + '"></label>' +
@@ -634,6 +683,10 @@
         else if (tab === 'news') renderNewsTab();
         else if (tab === 'admissions') renderAdmissionsTab();
         else if (tab === 'settings') renderSettingsTab();
+
+        const pInfo = TAB_PREVIEW_MAP[tab] || TAB_PREVIEW_MAP.general;
+        if (previewSectionLabel) previewSectionLabel.textContent = 'Showing: ' + pInfo.label;
+        pushPreviewUpdate(true);
     }
 
     async function loadContentAndOpen(username) {
@@ -642,9 +695,41 @@
         const res = await apiCall('get', 'GET');
         siteData = res.data;
         loginScreen.hidden = true;
+        loginScreen.style.display = 'none';
         adminApp.hidden = false;
+        adminApp.style.display = '';
+        window.scrollTo(0, 0);
         markClean('Loaded live content');
+        if (previewUrlText) previewUrlText.textContent = window.location.host + '/';
         switchTab(activeTab);
+        setTimeout(function () {
+            resizePreviewIframe();
+            pushPreviewUpdate(true);
+        }, 120);
+    }
+
+    if (livePreviewFrame) {
+        livePreviewFrame.addEventListener('load', function () {
+            resizePreviewIframe();
+            pushPreviewUpdate(true);
+        });
+    }
+
+    window.addEventListener('resize', resizePreviewIframe);
+
+    if (togglePreviewBtn && workspaceGrid) {
+        togglePreviewBtn.addEventListener('click', function () {
+            const hidden = workspaceGrid.classList.toggle('is-preview-hidden');
+            togglePreviewBtn.textContent = hidden ? 'Show Preview' : 'Hide Preview';
+            togglePreviewBtn.setAttribute('aria-pressed', String(!hidden));
+            if (!hidden) resizePreviewIframe();
+        });
+    }
+
+    if (previewJumpBtn) {
+        previewJumpBtn.addEventListener('click', function () {
+            pushPreviewUpdate(true);
+        });
     }
 
     /* ---------------- Events ---------------- */
@@ -696,7 +781,10 @@
     logoutBtn.addEventListener('click', async function () {
         await apiCall('logout', 'POST').catch(function () {});
         adminApp.hidden = true;
+        adminApp.style.display = 'none';
         loginScreen.hidden = false;
+        loginScreen.style.display = '';
+        window.scrollTo(0, 0);
         showToast('Signed out.');
     });
 
